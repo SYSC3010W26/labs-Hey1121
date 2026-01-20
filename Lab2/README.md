@@ -1,1 +1,1 @@
-Lab2
+This lab is an introduction to SQLlite
