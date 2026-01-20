@@ -4,7 +4,6 @@ import matplotlib.pyplot as plt
 
 connection = sqlite3.connect('sensorDB')
 
-# 3. Load data into a Pandas DataFrame
 query = "SELECT Timestamp, Temperature, Humidity, Pressure FROM sensordata"
 df = pandas.read_sql_query(query, connection)
 connection.close()
