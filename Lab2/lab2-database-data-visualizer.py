@@ -37,5 +37,4 @@ lines2, labels2 = ax2.get_legend_handles_labels()
 ax1.legend(lines1 + lines2, labels1 + labels2, loc='upper left')
 
 plt.grid(True, alpha=0.3)
-print("Displaying scatter plot...")
 plt.show()
