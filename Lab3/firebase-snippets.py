@@ -50,5 +50,6 @@ def readData():
               f"H: {val.get('humidity', 0):.1f}%, "
               f"P: {val.get('pressure', 0):.0f}hPa")
 
-
+writeData()
 readData()
+
