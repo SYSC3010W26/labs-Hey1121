@@ -1,26 +1,34 @@
 from helper_functions import camera, computer_vision,sensehat
-### TO-DO: You may require more imports
+import time
+    ### TO-DO: You may require more imports    
 
 def main():
     camera_i = camera.get_camera() #DO NOT MODIFY, function call must work as is 
     sense = sensehat.get_sensehat() #DO NOT MODIFY, function call must work as is 
     
-    take_background_image = True #TO-DO: Should be a user input
+    response = input("Take a new background image? (y/n): ").lower()
+    take_background_image = (response == 'y')
 
     if take_background_image:
-        ### TO-DO: Countdown image capture of background  
+        countdown = 10
         preview = False
-        countdown=0
         camera.capture_image(camera_i,"data/images/background.jpg", countdown_time=countdown, preview=preview) #DO NOT MODIFY, function call must work as is 
     
-    arm_system = True #TO-DO: Should be a user input
+    arm_response = input("Arm the security system? (y/n): ").lower()
+    arm_system = (arm_response == 'y')
 
     if arm_system:
-        interval = 10 #TO-DO: Should be a user input
-        t1 = 480000000 #TO-DO: Should be a user input
+        interval_input = input("Enter monitoring interval in seconds ")
+        interval = int(interval_input)
+    
+        t1_input = input("Enter sensitivity threshold t1 (enter as a percentage): ")
+        t1 = float(t1_input)
+        
+        for i in range(10, 0, -1):
+            print(f"Armed in {i} seconds...")
+            time.sleep(1)
+        print("System armed and monitoring")
        
-       ### TO-DO: Countdown to monitoring
-
         count = 0
         while True: #DO NOT MODIFY, function call must work as is 
             camera.capture_image(camera_i,"data/images/image%s.jpg" % count, countdown_time=interval) #DO NOT MODIFY, function call must work as is 
