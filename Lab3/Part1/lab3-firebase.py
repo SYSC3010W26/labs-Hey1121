@@ -31,6 +31,19 @@ def writeData():
         }
         
         try:
+            recent_readings = db.child("users").child(username).order_by_key().limit_to_last(2).get()
+            for record in recent_readings.each():
+            	val = record.val()
+                break
+            print(f"T: {val.get('temperature', 0):.2f}°C")
+            if val.get('temperature', 0) > temp:
+                print("current temp is lower than second most recent")
+            if val.get('temperature', 0) < temp:
+                print("current temp is higher than second most recent")
+            if val.get('temperature', 0) == temp:
+                print("current temp is the same as the second most recent")
+                
+
             db.child("users").child(username).push(payload)
             print(f"Uploaded data for {username}: T:{temp:.2f} H:{humid:.1f} P:{press:.0f}")
         except Exception as e:
@@ -52,5 +65,6 @@ def readData():
 
 writeData()
 readData()
+
 
 
